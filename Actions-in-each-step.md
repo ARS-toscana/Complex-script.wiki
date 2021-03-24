@@ -196,7 +196,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: flowchart_objective_c ,  D4_study_population_coprimary_c, flowchart_objective_d,  D4_study_population_coprimary_d
 
-## [step 10_1]: (T2.1) covariates at baseline coprimary c and d
+## [step 10_1]: covariates at baseline coprimary c and d (T2.1) 
 
   **input**: D4_study_population_coprimary_c, subpopulations_non_empty
 
@@ -221,9 +221,9 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_DP_coprimary_c_d
 
-## [step 0]: 
+## [step 10_4]: ALL_at_baseline (T2.3)
 
-  **input**: 
+  **input**: D3_study_population_covariates_at_baseline_coprimary_c_d, D3_study_population_covariates_DX_coprimary_c_d, D3_study_population_covariates_DP_coprimary_c_d
 
   **parameters** : 
 
