@@ -9,7 +9,7 @@
 
  **output**: concept set datasets, one per concept set, named after the concept set itself   (data model: it is a sequence of records from multiple tables of the Common Data Model) 
 
-In this step the function [CreateConceptSetDatasets](https://github.com/ARS-toscana/CreateConceptSetDatasets/wiki) is used. The set of input tables are inspected and a group of datasets is created, each corresponding to a concept set. 
+In this step the function CreateConceptSetDatasets is used. The set of input tables are inspected and a group of datasets is created, each corresponding to a concept set. 
 Each dataset contains the records of the input tables that match the corresponding concept set codes.
 
 ## [step 01_2]: create spells (T2.1)
@@ -35,35 +35,39 @@ In this step the function CreateSpells is used. It takes as input a dataset with
 
 **parameters** : concept_sets_of_our_study, concept_set_domains, study_years
 
- **output**: for each concept set XXX, for each year YYYY in the study period, a dataset named D4_XXXcode_countsYYYY  ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-the-output#t2))  ([example]( ))
+ **output**: for each concept set XXX, for each year YYYY in the study period, a dataset named D4_XXXcode_countsYYYY 
 
 The output contains the distribution of codes in the concept set dataset, stratified per <i>meaning</i> of the record.
 
-# 03 CREATE EXCLUSION CRITERIA
+# 04 CREATE EXCLUSION CRITERIA
 
-## [step 03]( ): create exclusion criteria (T2)
+## [step 04]: create exclusion criteria (T2)
 
   **input**: PERSONS, D3_output_spells_category, D3_output_spells_overlap
 
   **parameters** : study_start, study_end, this_datasource_has_subpopulations
 
- **output**: D3_selection_criteria ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t4)) ([example]( ))
+ **output**: D3_selection_criteria 
 
 This step creates for all persons in the common data model instance the study variables to be used as selection criteria.
 
-# 04 APPLY EXCLUSION CRITERIA
+# 05 APPLY EXCLUSION CRITERIA
 
-## [step 04]( ): apply exclusion criteria (T3)
+## [step 05]: apply exclusion criteria (T3)
   **input**: D3_selection_criteria
 
- **output**: flowchart ([example]( )),  D4_study_population (data model) ([example]( ))
+  **parameters** : this_datasource_has_subpopulations, subpopulations,
+
+  **output**: flowchart ,  D4_study_population (data model) 
 
 In this step the function CreateFlowchart is used: the selection criteria are applied and the study population is selected. A flochart is created as a byproduct.
 
-# 05 CREATE STUDY VARIABLES
+# 06 CREATE STUDY VARIABLES
 
-## [step 05_1](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_05_1_T2.2_components.R): components (T2.2)
+## [step 06_1]: components (T2.2)
   **input**: concept set datasets of outcomes (narrow and broad), D4_study_population
+
+  **parameters** : firstYearComponentAnalysis
 
  **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_<i>TYPE</i> ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t3)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_intermediate/D3_events_ANAPHYL_possible.RData)) and D3_components_<i>OUTCOME</i> ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t2)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_intermediate/D3_components_ANAPHYL.RData)) 
 
