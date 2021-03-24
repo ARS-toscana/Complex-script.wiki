@@ -311,29 +311,29 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_at_baseline_secondary_e
 
-## [step ]: 
+## [step 14_2]: DX at baseline e (T2.2) 
 
-  **input**: 
+  **input**: D4_study_population_secondary_e,subpopulations_non_empty, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVHIV","COVCKD","COVDIAB","COVOBES","COVSICKLE"
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+ **output**: D3_study_population_covariates_DX_secondary_e
 
-## [step ]: 
+## [step 14_3]:  DP at baseline e (T2.2)
 
-  **input**: 
+  **input**: D4_study_population_secondary_e,subpopulations_non_empty, concept set datasets in DRUGS_conceptssets ("CV","COVCANCER","COVCOPD","COVHIV","COVCKD","COVDIAB", "COVOBES", "COVSICKLE","IMMUNOSUPPRESSANTS")
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations, DRUGS_conceptssets
 
- **output**: 
+ **output**: D3_study_population_covariates_DP_secondary_e
 
-## [step ]: 
+## [step 14_4_]:  ALL at baseline e (T2.3)
 
-  **input**: 
+  **input**: D3_study_population_covariates_at_baseline_secondary_e, D3_study_population_covariates_DX_secondary_e, D3_study_population_covariates_DP_secondary_e, subpopulations_non_empty 
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+ **output**: D3_study_population_covariates_ALL_secondary_e
 
 ## [step ]: 
 
