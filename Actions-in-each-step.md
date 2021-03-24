@@ -158,7 +158,7 @@ In this step 4 descriptive tables are produced, describing age ageband, year and
 In this step the function ApplyComponentStrategy is used. Component datasets and figures are created for each outcome
 
 
-## [step 06_3](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_06_3_T3_create_events_all_outcomes.R): create events all outcomes (T3)
+## [step 07_3] : create events all outcomes (T3)
 
   **input**: D4_study_population
 
