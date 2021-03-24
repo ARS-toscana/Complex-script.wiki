@@ -74,11 +74,22 @@ In this step the function CreateFlowchart is used: the selection criteria are ap
 
 In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components for narrow and broad concept sets, for HOSP and PC meanings, are created
 
-## [step 05_2](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_05_2_T2.2_covariates.R): covariates (T2.2)
 
-  **input**: D4_study_population, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVCKD","COVDIAB","COVOBES","COVSICKLE"
+## [step 06_2]: components beyond HOSP and PC (T2.2)
+  **input**: subpopulations_non_empty, D4_study_population, D3_events_OUTCOME for each outcome, named OUTCOME
 
- **output**:  D3_study_population_covariates ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_intermediate/D3_study_population_covariates.RData))
+  **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format 
+
+ **output**: D3_beyond_HOSP_PC_components_OUTCOME
+
+
+## [step 06_3]: covariates at baseline (T2.2)
+
+  **input**: D4_study_population, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVCKD","COVDIAB","COVOBES","COVSICKLE", subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, exclude_meaning_of_event
+
+ **output**:  D3_study_population_covariates 
 
 In this step information on covariates are added through merge to the study population
 
