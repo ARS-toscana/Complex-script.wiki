@@ -24,15 +24,16 @@ In this step the function CreateSpells is used. It takes as input a dataset with
 ## [step 01_3]: retrieve records from survey and all deaths from persons (T2.1)  
  **input**: PERSONS , all datasets starting with "SURVEY_ID", 
 
-**parameters** : 
-
  **output**:   D3_events_COVID_registry, D3_events_DEATH 
 
 
 # 02 COUNT CODES 
 
 ## [step 02]( ): count codes (T2.2)
+
  **input**: concept set datasets
+
+**parameters** : concept_sets_of_our_study, concept_set_domains, study_years
 
  **output**: for each concept set XXX, for each year YYYY in the study period, a dataset named D4_XXXcode_countsYYYY  ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-the-output#t2))  ([example]( ))
 
@@ -43,6 +44,8 @@ The output contains the distribution of codes in the concept set dataset, strati
 ## [step 03]( ): create exclusion criteria (T2)
 
   **input**: PERSONS, D3_output_spells_category, D3_output_spells_overlap
+
+  **parameters** : study_start, study_end, this_datasource_has_subpopulations
 
  **output**: D3_selection_criteria ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t4)) ([example]( ))
 
