@@ -223,67 +223,69 @@ In this step the function CountPersonTime is used. The output contains persontim
 
 ## [step 10_4]: ALL_at_baseline (T2.3)
 
-  **input**: D3_study_population_covariates_at_baseline_coprimary_c_d, D3_study_population_covariates_DX_coprimary_c_d, D3_study_population_covariates_DP_coprimary_c_d
+  **input**: D3_study_population_covariates_at_baseline_coprimary_c_d, D3_study_population_covariates_DX_coprimary_c_d, D3_study_population_covariates_DP_coprimary_c_d, subpopulations_non_empty
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+  **output**: D3_study_population_covariates_ALL_coprimary_c_d
 
-## [step 0]: 
+## [step 10_5]: algorithms COVID severity (T2) 
 
-  **input**: 
+  **input**:  D3_events_COVID_narrow, D3_events_COVID_possible, D3_events_COVID_registry
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+  **output**: D3_algorithm_covid
 
-## [step 0]: 
+## [step 11_1]:  aggregate baseline ALL (T3)
 
-  **input**: 
+  **input**: D3_study_population_covariates_ALL_coprimary_c_d, subpopulations_non_empty
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+ **output**:  D4_descriptive_dataset_covariate_ALL_coprimary_c, D4_descriptive_dataset_age_coprimary_c, D4_descriptive_dataset_ageband_coprimary_c,
+#D4_descriptive_dataset_covariate_ALL_coprimary_d, D4_descriptive_dataset_age_coprimary_d, D4_descriptive_dataset_ageband_coprimary_d
 
-## [step 0]: 
 
-  **input**: 
+## [step 11_2]: create person time coprimary c (T3)
 
-  **parameters** : 
+  **input**: D4_study_population_coprimary_c, D3_algorithm_covid, list_outcomes_observed_COVID
 
- **output**: 
+  **parameters** : study_end, this_datasource_has_subpopulations, 
 
-## [step 0]: 
+ **output**: D4_persontime_coprimary_c_month
 
-  **input**: 
+## [step 11_3]: create person time coprimary d (T3)
 
-  **parameters** : 
+  **input**: D4_study_population_coprimary_d, subpopulations_non_empty, D3_events_OUTCOMES_narrow, D3_events_OUTCOMES_possible
 
- **output**: 
+  **parameters** : this_datasource_has_subpopulations, study_end
 
-## [step 0]: 
+ **output**: D4_persontime_coprimary_d_month
 
-  **input**: 
+## [step 12_1]: create COVARIATE DX first date  (T2.2)
 
-  **parameters** : 
+  **input**: D4_study_population, subpopulations_non_empty, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVHIV","COVCKD","COVDIAB","COVOBES","COVSICKLE"
 
- **output**: 
+  **parameters** : this_datasource_has_subpopulations
 
-## [step 0]: 
+  **output**: D3_COVARIATE_DX_first_date
 
-  **input**: 
+## [step 12_2]: create COVARIATE DP second date  (T2.2)
 
-  **parameters** : 
+  **input**: D4_study_population, concept set datasets in DRUGS_conceptssets ("CV","COVCANCER","COVCOPD","COVHIV","COVCKD","COVDIAB","COVOBES","COVSICKLE",IMMUNOSUPPRESSANTS) , subpopulations_non_empty
 
- **output**: 
+  **parameters** : this_datasource_has_subpopulations, DRUGS_conceptssets
 
-## [step 0]: 
+  **output**: D3_COVARIATE_DP_second_date
 
-  **input**: 
+## [step 12_3]: create COVARIATE either DX or DP start_date (T2.3)
 
-  **parameters** : 
+  **input**:  D4_study_population, D3_COVARIATE_DX_first_date, D3_ COVARIATE_DP_second_date, subpopulations_non_empty.RData
 
- **output**: 
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D3_risk_factors
 
 ## [step 0]: 
 
