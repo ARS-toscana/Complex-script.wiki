@@ -70,7 +70,7 @@ In this step the function CreateFlowchart is used: the selection criteria are ap
 
   **parameters** : firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, this_datasource_has_subpopulations, date_format, datasources_with_specific_algorithms, exclude_meanings_from_OUTCOME
 
- **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_<i>TYPE</i> and D3_components_<i>OUTCOME</i> 
+  **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_<i>TYPE</i> and D3_components_<i>OUTCOME</i> 
 
 In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components for narrow and broad concept sets, for HOSP and PC meanings, are created
 
@@ -80,7 +80,9 @@ In this step the function MergeFilterAndCollapse is used. All outcomes occurred 
 
   **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format 
 
- **output**: D3_beyond_HOSP_PC_components_OUTCOME
+  **output**: D3_beyond_HOSP_PC_components_OUTCOME
+
+In this step outcomes are split in components, beyond those included in HOSP and PC that are involved in D3_components_ OUTCOME
 
 
 ## [step 06_3]: covariates at baseline (T2.2)
@@ -89,59 +91,69 @@ In this step the function MergeFilterAndCollapse is used. All outcomes occurred 
 
   **parameters** : this_datasource_has_subpopulations, exclude_meaning_of_event
 
- **output**:  D3_study_population_covariates 
+  **output**:  D3_study_population_covariates 
 
 In this step information on covariates are added through merge to the study population
 
-## [step 05_3](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_05_3_T2.3_baseline_characteristics.R): baseline characteristics (T2.3)
+## [step 06_4]: Drug Proxy at baseline (T2.2)
 
-  **input**: D4_study_population, D3_study_population_covariates
+  **input**: D4_study_population, subpopulations_non_empty, concept set datasets in DRUGS_conceptssets ("CV", "COVCOPD", "COVCKD", "COVDIAB")
 
- **output**: D4_study_population_cov ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_output/D4_study_population_cov.RData))
+  **parameters** : this_datasource_has_subpopulations, DRUGS_conceptssets
 
-In this step age and age band are computed and added to the D3_study_population_covariates dataset
-
-## [step 05_4](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_05_4_T2.2_components_beyond_HOSP_and_PC.R): components beyond HOSP and PC (T2.2)
-
-  **input**: D4_study_population, D3_events_ OUTCOME for each outcome, named OUTCOME
-
- **output**: D3_beyond_HOSP_PC_components_ OUTCOME ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t2)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_export/D3_beyond_HOSP_PC_components_ANAPHYL.csv))
-
-In this step outcomes are split in components, beyond those included in HOSP and PC that are involved in D3_components_ OUTCOME
-
-## [step 05_5](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_05_5_T2.2_DP_at_baseline.R): drugs prescribed at baseline (T2.2)
-
-  **input**: D4_study_population, concept set datasets in DRUGS_conceptssets ("CV", "COVCOPD", "COVCKD", "COVDIAB")
-
- **output**: D3_study_population_DP ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_intermediate/D3_study_population_DP.RData))
+ **output**: D3_study_population_DP  
 
 In this step for each subject in the study population a covariate for each drug proxy in DRUGS_conceptssets is created if there are at least 2 records during 365 days of lookback.
 
-## [step 05_6](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_05_6_T2.3_ALL_covariates_at_baseline.R): ALL covariates at baseline (T2.3)
+## [step 06_5]: baseline characteristics (T2.3) 
 
-  **input**: D3_study_population_covariates, D3_study_population_DP
+  **input**: D4_study_population, D3_study_population_covariates, subpopulations_non_empty
 
- **output**: D3_study_population_cov_ALL ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t6)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_output/D3_study_population_cov_ALL.RData))
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D4_study_population_cov
+
+
+## [step 06_6]: ALL covariates at baseline (T2.3)
+
+  **input**: subpopulations_non_empty, D4_study_population, D4_study_population_cov, D3_study_population_DP
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D3_study_population_cov_ALL 
 
 In this step the three input files are merged and for all covariates a binary variable is created, indicating whether the person has the chronic condition either because there is a record of diagnosis or because there are two records of drug use.
 
 
-# 06 CREATE D4s
+# 07 CREATE D4s
 
-## [step 06_1](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_06_1_T3_aggregate_baseline_characteristics.R): aggregate baseline characteristics (T3)
+## [step 07_1] aggregate baseline characteristics (T3)
 
- **input**: D4_study_population_cov, D3_study_population_cov_ALL
+ **input**: D4_study_population_cov,subpopulations_non_empty
 
- **output**: D4_descriptive_dataset_covariates ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_output/D4_descriptive_dataset_covariate.RData)), D4_descriptive_dataset_age ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_output/D4_descriptive_dataset_age.RData)), D4_descriptive_dataset_ageband(0-19, 20-29, …,70-79, 80) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_output/D4_descriptive_dataset_ageband.RData))
+  **parameters** : this_datasource_has_subpopulations
 
-In this step 4 descriptive tables are produced, describing age ageband,year and covariates distribution.
+ **output**: D4_descriptive_dataset_covariates , D4_descriptive_dataset_age, D4_descriptive_dataset_ageband(0-19, 20-29, …,70-79, 80) 
+
+In this step 4 descriptive tables are produced, describing age ageband, year and covariates distribution.
 
 
-## [step 06_2](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_06_2_T3_apply_component_strategy.R): apply component strategy (T3)
+## [step 07_2]: aggregate baseline covariates and DP (T3)
 
-  **input**: for each outcome D3_components_ OUTCOME
+  **input**: D3_study_population_cov_ALL, subpopulations_non_empty
 
- **output**: D4_algorithm_comparison_OUTCOME ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_output/D4_algorithm_comparison_ANAPHYL.RData))
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D4_descriptive_dataset_covariate_ALL
+
+
+## [step 07_3]: apply component strategy (T3)
+
+  **input**: for each outcome D3_components_ OUTCOME, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, OUTCOME_events, firstYearComponentAnalysis, secondYearComponentAnalysis
+
+ **output**: D4_algorithm_comparison_OUTCOME 
 
 In this step the function ApplyComponentStrategy is used. Component datasets and figures are created for each outcome
 
