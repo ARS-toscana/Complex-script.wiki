@@ -29,7 +29,7 @@ In this step the function CreateSpells is used. It takes as input a dataset with
 
 # 02 COUNT CODES 
 
-## [step 02]( ): count codes (T2.2)
+## [step 02]: count codes (T2.2)
 
  **input**: concept set datasets
 
@@ -54,6 +54,7 @@ This step creates for all persons in the common data model instance the study va
 # 05 APPLY EXCLUSION CRITERIA
 
 ## [step 05]: apply exclusion criteria (T3)
+
   **input**: D3_selection_criteria
 
   **parameters** : this_datasource_has_subpopulations, subpopulations,
@@ -65,11 +66,11 @@ In this step the function CreateFlowchart is used: the selection criteria are ap
 # 06 CREATE STUDY VARIABLES
 
 ## [step 06_1]: components (T2.2)
-  **input**: concept set datasets of outcomes (narrow and broad), D4_study_population
+  **input**: concept set datasets of outcomes (narrow and broad), D4_study_population, subpopulations_non_empty
 
-  **parameters** : firstYearComponentAnalysis
+  **parameters** : firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, this_datasource_has_subpopulations, date_format, datasources_with_specific_algorithms, exclude_meanings_from_OUTCOME
 
- **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_<i>TYPE</i> ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t3)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_intermediate/D3_events_ANAPHYL_possible.RData)) and D3_components_<i>OUTCOME</i> ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-intermediate-datasets#t2)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_intermediate/D3_components_ANAPHYL.RData)) 
+ **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_<i>TYPE</i> and D3_components_<i>OUTCOME</i> 
 
 In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components for narrow and broad concept sets, for HOSP and PC meanings, are created
 
