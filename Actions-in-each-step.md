@@ -179,3 +179,141 @@ In this step a list containing all observed outcomes and a dataset with all outc
 
 In this step the function CountPersonTime is used. The output contains persontime and counts of all outcomes, measured both as narrow and as broad.
 
+## [step 08]: create exclusion criteria coprimary c and d (T2)
+
+  **input**: PERSONS, OBSERVATION_PERIODS, D3_output_spells_category, D3_output_spells_overlap, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, study_end
+
+ **output**: D3_selection_criteria_coprimary_c_d
+
+
+## [step 09]: apply exclusion criteria coprimary c and d (T3)
+
+  **input**: D3_selection_criteria_coprimary_c_d, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: flowchart_objective_c ,  D4_study_population_coprimary_c, flowchart_objective_d,  D4_study_population_coprimary_d
+
+## [step 10_1]: (T2.1) covariates at baseline coprimary c and d
+
+  **input**: D4_study_population_coprimary_c, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D3_study_population_covariates_at_baseline_coprimary_c_d
+
+## [step 10_2]: Diagnosis at baseline coprimary c and d (T2.2)
+
+  **input**: subpopulations_non_empty, D4_study_population_coprimary_c, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVHIV","COVCKD","COVDIAB","COVOBES","COVSICKLE"
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D3_study_population_covariates_DX_coprimary_c_d
+
+## [step 10_3]: Drug proxy at baseline coprimary c and d (T2.2)
+
+  **input**: D4_study_population_coprimary_c concept set datasets in DRUGS_conceptssets ("CV","COVCANCER","COVCOPD","COVHIV","COVCKD",
+"COVDIAB","COVOBES","COVSICKLE","IMMUNOSUPPRESSANTS"), subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, DRUGS_conceptssets
+
+ **output**: D3_study_population_covariates_DP_coprimary_c_d
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 0]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 08]: create exclusion criteria coprimary c and d (T2)
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 08]: create exclusion criteria coprimary c and d (T2)
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step 08]: create exclusion criteria coprimary c and d (T2)
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
