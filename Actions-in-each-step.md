@@ -76,7 +76,7 @@ In this step the function MergeFilterAndCollapse is used. All outcomes occurred 
 
 
 ## [step 06_2]: components beyond HOSP and PC (T2.2)
-  **input**: subpopulations_non_empty, D4_study_population, D3_events_OUTCOME for each outcome, named OUTCOME
+  **input**: subpopulations_non_empty, D4_study_population, OUTCOMETYPE
 
   **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format 
 
