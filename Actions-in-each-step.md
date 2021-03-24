@@ -158,19 +158,24 @@ In this step 4 descriptive tables are produced, describing age ageband, year and
 In this step the function ApplyComponentStrategy is used. Component datasets and figures are created for each outcome
 
 
-## [step 07_3] : create events all outcomes (T3)
+## [step 07_4] : create events all outcomes (T3)
 
-  **input**: D4_study_population
+  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes OUTCOME; conceptsets for CONTROL_events
+
+  **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
 
  **output**: list_outcomes_observed,D3_events_ALL_OUTCOMES
 
 In this step a list containing all observed outcomes and a dataset with all outcomes are created.
 
-## [step 06_4](https://github.com/IMI-ConcePTION/sample-script/blob/main/p_steps/step_06_4_T3_create_person_time.R): create person time (T3)
 
-  **input**: D4_study_population,list_outcomes_observed,D3_events_ALL_OUTCOMES
+## [step 07_5]: create person time (T3)
 
- **output**: D4_persontime_ALL_OUTCOMES_year ([data model](https://github.com/IMI-ConcePTION/sample-script/wiki/Data-model-of-the-output#t7)) ([example](https://github.com/IMI-ConcePTION/sample-script/blob/main/g_export/D4_persontime_ALL_OUTCOMES_year.csv))
+  **input**: D4_study_population, list_outcomes_observed, D3_events_ALL_OUTCOMES, subpopulations_non_empty
 
-In this step the function [CountPersonTime](https://github.com/IMI-ConcePTION/CountPersonTime) is used. The output contains persontime and counts of all outcomes, measured both as narrow and as broad.
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D4_persontime_ALL_OUTCOMES_year 
+
+In this step the function CountPersonTime is used. The output contains persontime and counts of all outcomes, measured both as narrow and as broad.
 
