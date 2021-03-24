@@ -327,7 +327,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_DP_secondary_e
 
-## [step 14_4_]:  ALL at baseline e (T2.3)
+## [step 14_4]:  ALL at baseline e (T2.3)
 
   **input**: D3_study_population_covariates_at_baseline_secondary_e, D3_study_population_covariates_DX_secondary_e, D3_study_population_covariates_DP_secondary_e, subpopulations_non_empty 
 
@@ -335,19 +335,53 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_ALL_secondary_e
 
-## [step ]: 
+## [step 14_5]: presence at risk conditions year (T2.3)
 
-  **input**: 
+  **input**: D4_study_population_secondary_e, D3_study_population_covariates_ALL_secondary_e, D3_risk_factors, subpopulations_non_empty
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+ **output**: D3_presence_high_risk_medical_conditions
 
-## [step ]: 
+## [step 15_1]: aggregate baseline ALL e  (T3)
 
-  **input**: 
+  **input**: D3_study_population_covariates_ALL_secondary_e, subpopulations_non_empty
 
-  **parameters** : 
+  **parameters** : this_datasource_has_subpopulations
 
- **output**: 
+ **output**: D4_descriptive_dataset_covariate_ALL_secondary_e, D4_descriptive_dataset_age_ secondary_e, D4_descriptive_dataset_ageband_ secondary_e 
+
+## [step 15_2]: create prevalence risk factors  (T3) 
+
+  **input**: D3_presence_high_risk_medical_conditions, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, study_years
+
+ **output**: D4_prevalence_high_risk_medical_conditions 
+
+
+## [step 15_3]: create person time secondary e (T3)
+
+  **input**: D4_study_population_secondary_e, list_outcomes_observed, D3_events_ALL_OUTCOMES, subpopulations_non_empty
+
+  **parameters** : study_years, this_datasource_has_subpopulations
+
+ **output**: D4_persontime_secondary_e_year 
+
+
+## [step 16_1]: create person time month (T3) 
+
+  **input**: D4_study_population, D3_events_ALL_OUTCOMES, list_outcomes_observed, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, study_years, study_end
+
+ **output**: D4_persontime_ALL_OUTCOMES_month
+
+## [step 16_2]: create person time coprimary c week (T3) 
+
+  **input**:  D4_study_population_coprimary_c, D3_algorithm_covid ,list_outcomes_observed_COVID
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D4_persontime_coprimary_c_week
 
