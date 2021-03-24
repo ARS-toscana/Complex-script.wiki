@@ -17,7 +17,7 @@ Each dataset contains the records of the input tables that match the correspondi
 
 **parameters** : study_end, this_datasource_has_subpopulations, op_meanings_list_per_set, op_meaning_sets, subpopulations, op_meaning_sets_in_subpopulations
 
- **output**:  D3_output_spells_category   
+ **output**:  D3_output_spells_category , output_spells_category_meaning_set (only if the datasource has subpopulations)
 
 In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
@@ -43,7 +43,7 @@ The output contains the distribution of codes in the concept set dataset, strati
 
 ## [step 04]: create exclusion criteria (T2)
 
-  **input**: PERSONS, D3_output_spells_category, D3_output_spells_overlap
+  **input**: PERSONS, D3_output_spells_category
 
   **parameters** : study_start, study_end, this_datasource_has_subpopulations
 
