@@ -287,7 +287,31 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_risk_factors
 
-## [step 0]: 
+## [step 12_4]: create exclusion criteria secondary e  (T2) 
+
+  **input**: PERSONS, D3_output_spells_category, D3_output_spells_overlap, D3_risk_factors, OBSERVATION_PERIODS, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations, study_start, study_start
+
+  **output**: D3_selection_criteria_secondary_e
+
+## [step 13]: apply exclusion criteria secondary e (T3) 
+
+  **input**: D3_selection_criteria_secondary_e, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D4_study_population_secondary_e
+
+## [step 14_1]: covariates at baseline e (T2.1) 
+
+  **input**: D4_study_population_secondary_e, subpopulations_non_empty
+
+  **parameters** : this_datasource_has_subpopulations
+
+ **output**: D3_study_population_covariates_at_baseline_secondary_e
+
+## [step ]: 
 
   **input**: 
 
@@ -295,7 +319,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: 
 
-## [step 08]: create exclusion criteria coprimary c and d (T2)
+## [step ]: 
 
   **input**: 
 
@@ -303,7 +327,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: 
 
-## [step 08]: create exclusion criteria coprimary c and d (T2)
+## [step ]: 
 
   **input**: 
 
@@ -311,7 +335,15 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: 
 
-## [step 08]: create exclusion criteria coprimary c and d (T2)
+## [step ]: 
+
+  **input**: 
+
+  **parameters** : 
+
+ **output**: 
+
+## [step ]: 
 
   **input**: 
 
