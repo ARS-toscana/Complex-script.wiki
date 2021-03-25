@@ -221,7 +221,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_DP_coprimary_c_d
 
-## [step 10_4]: ALL_at_baseline (T2.3)
+## [step 10_4]: ALL at baseline (T2.3)
 
   **input**: D3_study_population_covariates_at_baseline_coprimary_c_d, D3_study_population_covariates_DX_coprimary_c_d, D3_study_population_covariates_DP_coprimary_c_d, subpopulations_non_empty
 
@@ -279,7 +279,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
   **output**: D3_COVARIATE_DP_second_date
 
-## [step 12_3]: create COVARIATE either DX or DP start_date (T2.3)
+## [step 12_3]: create COVARIATE either DX or DP start date (T2.3)
 
   **input**:  D4_study_population, D3_COVARIATE_DX_first_date, D3_ COVARIATE_DP_second_date, subpopulations_non_empty.RData
 
@@ -303,7 +303,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D4_study_population_secondary_e
 
-## [step 14_1]: covariates at baseline e (T2.1) 
+## [step 14_1]: covariates at baseline (T2.1) 
 
   **input**: D4_study_population_secondary_e, subpopulations_non_empty
 
