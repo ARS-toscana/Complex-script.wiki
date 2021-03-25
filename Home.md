@@ -6,6 +6,6 @@ This is a sample script that complies with the ConcePTION data pipeline recommen
 1. [Sample protocol](https://github.com/ARS-toscana/Complex-script/wiki/Sample-protocol) 
 2. [Data model of the datasets](https://github.com/ARS-toscana/Complex-script/wiki/Data-Model)
 3. [Structure of the script](https://github.com/ARS-toscana/Complex-script/wiki/Structure-of-the-script)
-4. [Actions in each step](https://github.com/ARS-toscana/Complex-script/wiki/Actions-in-the-steps)
+4. [Actions in each step](https://github.com/ARS-toscana/Complex-script/wiki/Actions-in-each-step)
 5. [Parameters](https://github.com/ARS-toscana/Complex-script/wiki/Parameters)
 6. [How to run this sample script](https://github.com/ARS-toscana/Complex-script/wiki/How-to-run-this-sample-script)
