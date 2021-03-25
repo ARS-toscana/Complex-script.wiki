@@ -289,7 +289,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
 ## [step 12_4]: create exclusion criteria secondary e  (T2) 
 
-  **input**: PERSONS, D3_output_spells_category, D3_output_spells_overlap, D3_risk_factors, OBSERVATION_PERIODS, subpopulations_non_empty
+  **input**: PERSONS, D3_output_spells_category, D3_risk_factors, OBSERVATION_PERIODS, subpopulations_non_empty
 
   **parameters** : this_datasource_has_subpopulations, study_start, study_start
 
