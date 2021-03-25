@@ -181,7 +181,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
 ## [step 08]: create exclusion criteria coprimary c and d (T2)
 
-  **input**: PERSONS, OBSERVATION_PERIODS, D3_output_spells_category, D3_output_spells_overlap, subpopulations_non_empty
+  **input**: PERSONS, OBSERVATION_PERIODS, D3_output_spells_category, subpopulations_non_empty
 
   **parameters** : this_datasource_has_subpopulations, study_end
 
