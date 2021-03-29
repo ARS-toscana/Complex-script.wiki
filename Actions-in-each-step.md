@@ -21,7 +21,7 @@ Each dataset contains the records of the input tables that match the correspondi
 
 In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
-## [step 01_3]: retrieve records from survey and all deaths from persons (T2.1)  
+## [step 01_3]: retrieve records from SURVEY_ID and all deaths from persons (T2.1)  
  **input**: PERSONS , all datasets starting with "SURVEY_ID", 
 
  **output**:   D3_events_COVID_registry, D3_events_DEATH 
@@ -49,7 +49,7 @@ The output contains the distribution of codes in the concept set dataset, strati
 
  **output**: D3_selection_criteria 
 
-This step creates for all persons in the common data model instance the study variables to be used as selection criteria.
+This step creates the study variables to be used as selection criteria for all persons in the common data model instance.
 
 # 05 APPLY EXCLUSION CRITERIA
 
@@ -59,30 +59,32 @@ This step creates for all persons in the common data model instance the study va
 
   **parameters** : this_datasource_has_subpopulations, subpopulations,
 
-  **output**: flowchart ,  D4_study_population (data model) 
+  **output**: flowchart,  D4_study_population (data model)
 
-In this step the function CreateFlowchart is used: the selection criteria are applied and the study population is selected. A flochart is created as a byproduct.
+  **output parameters**: subpopulations_non_empty
+
+In this step the function CreateFlowchart is used: the selection criteria are applied and the study population is selected. A flowchart is created as a byproduct.
 
 # 06 CREATE STUDY VARIABLES
 
 ## [step 06_1]: components (T2.2)
-  **input**: concept set datasets of outcomes (narrow and broad), D4_study_population, subpopulations_non_empty
+  **input**: concept set datasets of outcomes (narrow and possible), D4_study_population, subpopulations_non_empty
 
   **parameters** : firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, this_datasource_has_subpopulations, date_format, datasources_with_specific_algorithms, exclude_meanings_from_OUTCOME
 
   **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_<i>TYPE</i> and D3_components_<i>OUTCOME</i> 
 
-In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components for narrow and broad concept sets, for HOSP and PC meanings, are created
+In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components are created for narrow and possible concept sets, for HOSP and PC meanings.
 
 
 ## [step 06_2]: components beyond HOSP and PC (T2.2)
-  **input**: subpopulations_non_empty, D4_study_population, OUTCOMETYPE
+  **input**: D4_study_population, D3_events_<i>OUTCOME</i>_<i>TYPE</i>
 
-  **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format 
+  **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format, subpopulations_non_empty
 
   **output**: D3_beyond_HOSP_PC_components_OUTCOME
 
-In this step outcomes are split in components, beyond those included in HOSP and PC that are involved in D3_components_ OUTCOME
+In this step outcomes are split in all possible components, beyond those included in HOSP and PC that are involved in D3_components_<i>OUTCOME</i>
 
 
 ## [step 06_3]: covariates at baseline (T2.2)
