@@ -168,7 +168,7 @@ In this step the function ApplyComponentStrategy is used. Component datasets and
 
  **output**: list_outcomes_observed, D3_events_ALL_OUTCOMES
 
-In this step a list containing all observed outcomes and a dataset with all outcomes are created.
+In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset with all such outcomes is created, containing all the occurences recorded during lookback or during study period.
 
 
 ## [step 07_5]: create person time (T3)
