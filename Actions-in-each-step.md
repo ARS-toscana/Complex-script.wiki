@@ -203,6 +203,8 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: flowchart_objective_c ,  D4_study_population_coprimary_c, flowchart_objective_d,  D4_study_population_coprimary_d
 
+# 10 CREATE STUDY VARIABLES FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
+
 ## [step 10_1]: covariates at baseline coprimary c and d (T2.1) 
 
   **input**: D4_study_population_coprimary_c, subpopulations_non_empty
@@ -244,6 +246,8 @@ In this step the function CountPersonTime is used. The output contains persontim
 
   **output**: D3_algorithm_covid
 
+# 11 CREATE D4s FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
+
 ## [step 11_1]:  aggregate baseline ALL (T3)
 
   **input**: D3_study_population_covariates_ALL_coprimary_c_d, subpopulations_non_empty
@@ -269,6 +273,8 @@ In this step the function CountPersonTime is used. The output contains persontim
   **parameters** : this_datasource_has_subpopulations, study_end
 
  **output**: D4_persontime_coprimary_d_month
+
+# 12 CREATE VARIABLES FOR SECONDARY D AND E
 
 ## [step 12_1]: create COVARIATE DX first date  (T2.2)
 
@@ -302,6 +308,8 @@ In this step the function CountPersonTime is used. The output contains persontim
 
   **output**: D3_selection_criteria_secondary_e
 
+# 13 APPLY EXCLUSION CRITERIA FOR SECONDARY E
+
 ## [step 13]: apply exclusion criteria secondary e (T3) 
 
   **input**: D3_selection_criteria_secondary_e, subpopulations_non_empty
@@ -309,6 +317,8 @@ In this step the function CountPersonTime is used. The output contains persontim
   **parameters** : this_datasource_has_subpopulations
 
  **output**: D4_study_population_secondary_e
+
+# 14 CREATE STUDY VARIABLES FOR SECONDARY E
 
 ## [step 14_1]: covariates at baseline (T2.1) 
 
@@ -336,59 +346,63 @@ In this step the function CountPersonTime is used. The output contains persontim
 
 ## [step 14_4]:  ALL at baseline e (T2.3)
 
-  **input**: D3_study_population_covariates_at_baseline_secondary_e, D3_study_population_covariates_DX_secondary_e, D3_study_population_covariates_DP_secondary_e, subpopulations_non_empty 
+  **input**: D3_study_population_covariates_at_baseline_secondary_e, D3_study_population_covariates_DX_secondary_e, D3_study_population_covariates_DP_secondary_e
 
-  **parameters** : this_datasource_has_subpopulations
+ **parameters** : this_datasource_has_subpopulations, subpopulations_non_empty
 
  **output**: D3_study_population_covariates_ALL_secondary_e
 
 ## [step 14_5]: presence at risk conditions year (T2.3)
 
-  **input**: D4_study_population_secondary_e, D3_study_population_covariates_ALL_secondary_e, D3_risk_factors, subpopulations_non_empty
+  **input**: D4_study_population_secondary_e, D3_study_population_covariates_ALL_secondary_e, D3_risk_factors
 
-  **parameters** : this_datasource_has_subpopulations
+  **parameters** : this_datasource_has_subpopulations, subpopulations_non_empty
 
  **output**: D3_presence_high_risk_medical_conditions
 
+# 15 CREATE D4s FOR SECONDARY E
+
 ## [step 15_1]: aggregate baseline ALL e  (T3)
 
-  **input**: D3_study_population_covariates_ALL_secondary_e, subpopulations_non_empty
+  **input**: D3_study_population_covariates_ALL_secondary_e
 
-  **parameters** : this_datasource_has_subpopulations
+  **parameters** : this_datasource_has_subpopulations, subpopulations_non_empty
 
  **output**: D4_descriptive_dataset_covariate_ALL_secondary_e, D4_descriptive_dataset_age_ secondary_e, D4_descriptive_dataset_ageband_ secondary_e 
 
 ## [step 15_2]: create prevalence risk factors  (T3) 
 
-  **input**: D3_presence_high_risk_medical_conditions, subpopulations_non_empty
+  **input**: D3_presence_high_risk_medical_conditions
 
-  **parameters** : this_datasource_has_subpopulations, study_years
+  **parameters** : this_datasource_has_subpopulations, study_years, subpopulations_non_empty
 
  **output**: D4_prevalence_high_risk_medical_conditions 
 
 
 ## [step 15_3]: create person time secondary e (T3)
 
-  **input**: D4_study_population_secondary_e, list_outcomes_observed, D3_events_ALL_OUTCOMES, subpopulations_non_empty
+  **input**: D4_study_population_secondary_e, list_outcomes_observed, D3_events_ALL_OUTCOMES
 
-  **parameters** : study_years, this_datasource_has_subpopulations
+  **parameters** : study_years, this_datasource_has_subpopulations, subpopulations_non_empty
 
  **output**: D4_persontime_secondary_e_year 
 
+# 16 CREATE T3s WITH LONG EXECUTION TIME
 
 ## [step 16_1]: create person time month (T3) 
 
-  **input**: D4_study_population, D3_events_ALL_OUTCOMES, list_outcomes_observed, subpopulations_non_empty
+  **input**: D4_study_population, D3_events_ALL_OUTCOMES
 
-  **parameters** : this_datasource_has_subpopulations, study_years, study_end
+  **parameters** : this_datasource_has_subpopulations, study_years, study_end, list_outcomes_observed, subpopulations_non_empty
+
 
  **output**: D4_persontime_ALL_OUTCOMES_month
 
-## [step 16_2]: create person time coprimary c week (T3) 
+## [step 16_2]: create person time coprimary c week (T3) (ONLY IF STUDY INCLUDES 2020)
 
-  **input**:  D4_study_population_coprimary_c, D3_algorithm_covid ,list_outcomes_observed_COVID
+  **input**:  D4_study_population_coprimary_c, D3_algorithm_covid 
 
-  **parameters** : this_datasource_has_subpopulations
+  **parameters** : this_datasource_has_subpopulations, list_outcomes_observed_COVID, subpopulations_non_empty
 
  **output**: D4_persontime_coprimary_c_week
 
