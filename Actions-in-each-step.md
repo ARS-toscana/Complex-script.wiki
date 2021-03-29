@@ -268,7 +268,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
 ## [step 11_3]: create person time coprimary d (T3)
 
-  **input**: D4_study_population_coprimary_d, subpopulations_non_empty, D3_events_OUTCOMES_narrow, D3_events_OUTCOMES_possible
+  **input**: D4_study_population_coprimary_d, subpopulations_non_empty, D3_events_MISCC_narrow, D3_events_MISCC_possible
 
   **parameters** : this_datasource_has_subpopulations, study_end
 
