@@ -182,6 +182,9 @@ In this step a list containing all observed outcomes and a dataset with all outc
 
 In this step the function CountPersonTime is used. The output contains persontime and counts of all outcomes, measured both as narrow and as broad.
 
+
+# 08 CREATE EXCLUSION CRITERIA FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
+
 ## [step 08]: create exclusion criteria coprimary c and d (T2)
 
   **input**: PERSONS, OBSERVATION_PERIODS, D3_output_spells_category, subpopulations_non_empty
@@ -190,6 +193,7 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_selection_criteria_coprimary_c_d
 
+# 09 APPLY EXCLUSION CRITERIA FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
 
 ## [step 09]: apply exclusion criteria coprimary c and d (T3)
 
