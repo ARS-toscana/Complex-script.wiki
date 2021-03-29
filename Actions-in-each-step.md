@@ -82,30 +82,29 @@ In this step the function MergeFilterAndCollapse is used. All outcomes occurred 
 
   **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format, subpopulations_non_empty
 
-  **output**: D3_beyond_HOSP_PC_components_OUTCOME
+  **output**: D3_beyond_HOSP_PC_components_<i>OUTCOME</i>
 
 In this step outcomes are split in all possible components, beyond those included in HOSP and PC that are involved in D3_components_<i>OUTCOME</i>
 
 
 ## [step 06_3]: covariates at baseline (T2.2)
 
-  **input**: D4_study_population, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVCKD","COVDIAB","COVOBES","COVSICKLE", subpopulations_non_empty
+  **input**: D4_study_population, concept set datasets corresponding to COV_conceptssets, plus the six datasets corresponding to the concept sets of the three outcomes CAD, MYOCARD and HF, which are to be used in the covariate CV: "CV","COVCANCER","COVCOPD","COVCKD","COVDIAB","COVOBES","COVSICKLE"
 
-  **parameters** : this_datasource_has_subpopulations, exclude_meaning_of_event
+  **parameters** : this_datasource_has_subpopulations, exclude_meaning_of_event, subpopulations_non_empty
 
   **output**:  D3_study_population_covariates 
 
-In this step information on covariates are added through merge to the study population
+In this step the diagnostic components of the risk factors are created as presence of a diagnostic code during lookback, and added to the study population
 
 ## [step 06_4]: Drug Proxy at baseline (T2.2)
 
-  **input**: D4_study_population, subpopulations_non_empty, concept set datasets in DRUGS_conceptssets ("CV", "COVCOPD", "COVCKD", "COVDIAB")
+  **input**: D4_study_population, concept set datasets in DRUGS_conceptssets ("CV", "COVCOPD", "COVCKD", "COVDIAB")
 
-  **parameters** : this_datasource_has_subpopulations, DRUGS_conceptssets
-
+  **parameters** : this_datasource_has_subpopulations, DRUGS_conceptssets, subpopulations_non_empty,
  **output**: D3_study_population_DP  
 
-In this step for each subject in the study population a covariate for each drug proxy in DRUGS_conceptssets is created if there are at least 2 records during 365 days of lookback.
+In this step for each subject in the study population a the drug proxy component of each risk factor is created: there must be at least 2 records during 365 days of lookback.
 
 ## [step 06_5]: baseline characteristics (T2.3) 
 
@@ -115,6 +114,7 @@ In this step for each subject in the study population a covariate for each drug 
 
  **output**: D4_study_population_cov
 
+In this step few simple covariates (age etc) are added to the study population.
 
 ## [step 06_6]: ALL covariates at baseline (T2.3)
 
@@ -124,36 +124,36 @@ In this step for each subject in the study population a covariate for each drug 
 
  **output**: D3_study_population_cov_ALL 
 
-In this step the three input files are merged and for all covariates a binary variable is created, indicating whether the person has the chronic condition either because there is a record of diagnosis or because there are two records of drug use.
+In this step the diagnostic and the drug proxy component of each risk factor are merged into a composite OR, and added to the study population.
 
 
 # 07 CREATE D4s
 
 ## [step 07_1] aggregate baseline characteristics (T3)
 
- **input**: D4_study_population_cov,subpopulations_non_empty
+ **input**: D4_study_population_cov
 
-  **parameters** : this_datasource_has_subpopulations
+  **parameters** : this_datasource_has_subpopulations,subpopulations_non_empty
 
  **output**: D4_descriptive_dataset_covariates , D4_descriptive_dataset_age, D4_descriptive_dataset_ageband(0-19, 20-29, …,70-79, 80) 
 
-In this step 4 descriptive tables are produced, describing age ageband, year and covariates distribution.
+In this step 4 descriptive tables are produced, describing distribution of age, ageband, and year of entry.
 
 
 ## [step 07_2]: aggregate baseline covariates and DP (T3)
 
-  **input**: D3_study_population_cov_ALL, subpopulations_non_empty
+  **input**: D3_study_population_cov_ALL
 
-  **parameters** : this_datasource_has_subpopulations
+  **parameters**: this_datasource_has_subpopulations, subpopulations_non_empty
 
  **output**: D4_descriptive_dataset_covariate_ALL
 
 
 ## [step 07_3]: apply component strategy (T3)
 
-  **input**: for each outcome D3_components_ OUTCOME, subpopulations_non_empty
+  **input**: for each outcome D3_components_ OUTCOME
 
-  **parameters** : this_datasource_has_subpopulations, OUTCOME_events, firstYearComponentAnalysis, secondYearComponentAnalysis
+  **parameters** : this_datasource_has_subpopulations, OUTCOME_events, firstYearComponentAnalysis, secondYearComponentAnalysis, subpopulations_non_empty
 
  **output**: D4_algorithm_comparison_OUTCOME 
 
@@ -162,20 +162,21 @@ In this step the function ApplyComponentStrategy is used. Component datasets and
 
 ## [step 07_4] : create events all outcomes (T3)
 
-  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes OUTCOME; conceptsets for CONTROL_events
+  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
 
   **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
 
- **output**: list_outcomes_observed,D3_events_ALL_OUTCOMES
+ **output**: list_outcomes_observed, D3_events_ALL_OUTCOMES
 
 In this step a list containing all observed outcomes and a dataset with all outcomes are created.
 
 
 ## [step 07_5]: create person time (T3)
 
-  **input**: D4_study_population, list_outcomes_observed, D3_events_ALL_OUTCOMES, subpopulations_non_empty
+  **input**: D4_study_population, D3_events_ALL_OUTCOMES
 
-  **parameters** : this_datasource_has_subpopulations
+  **parameters** : this_datasource_has_subpopulations, subpopulations_non_empty, list_outcomes_observed
+
 
  **output**: D4_persontime_ALL_OUTCOMES_year 
 
