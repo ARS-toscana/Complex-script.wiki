@@ -21,7 +21,12 @@ Each dataset contains the records of the input tables that match the correspondi
 
 In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
-## [step 01_3]: retrieve records from SURVEY_ID and all deaths from persons (T2.1)  
+## [step 01_3]: create PERSONS .... (T2.1)  
+ **input**: PERSONS , OBSERVATION_PERIODS, 
+
+ **output**:   D3_PERSONS 
+
+## [step 01_4]: retrieve records from SURVEY_ID and all deaths from persons (T2.1)  
  **input**: PERSONS , all datasets starting with "SURVEY_ID", 
 
  **output**:   D3_events_COVID_registry, D3_events_DEATH 
