@@ -88,14 +88,25 @@ In this step the function CreateFlowchart is used: the selection criteria are ap
 In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components are created for narrow and possible concept sets, for HOSP and PC meanings. Finally, datasource-tailored algorithms are implemented.
 
 
-## [step 06_2]: components beyond HOSP and PC (T2.2)
-  **input**: D4_study_population, D3_events_<i>OUTCOME</i>_<i>TYPE</i>
+## [step 06_3] : create events all outcomes (T2)
 
-  **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format, subpopulations_non_empty
+  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
 
-  **output**: D3_beyond_HOSP_PC_components_<i>OUTCOME</i>
+  **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
 
-In this step outcomes are split in all possible components, beyond those included in HOSP and PC that are involved in D3_components_<i>OUTCOME</i>
+ **output**: list_outcomes_observed, D3_events_ALL_OUTCOMES
+
+In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
+
+## [step 06_4] : create events all outcomes (T3)
+
+  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
+
+  **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
+
+ **output**: list_outcomes_observed, D3_events_ALL_OUTCOMES
+
+In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
 
 
 ## [step 06_3]: covariates at baseline (T2.2)
@@ -160,29 +171,17 @@ In this step 4 descriptive tables are produced, describing distribution of age, 
  **output**: D4_descriptive_dataset_covariate_ALL
 
 
-## [step 07_3]: apply component strategy (T3)
+## [step 07_3]: apply component strategy (QC)
 
-  **input**: for each outcome D3_components_ OUTCOME
+ **input**: D4_study_population, D3_events_<i>OUTCOME</i>_<i>TYPE</i>
 
-  **parameters** : this_datasource_has_subpopulations, OUTCOME_events, firstYearComponentAnalysis, secondYearComponentAnalysis, subpopulations_non_empty
+  **parameters** : this_datasource_has_subpopulations, firstYearComponentAnalysis, secondYearComponentAnalysis, OUTCOME_events, date_format, subpopulations_non_empty
 
- **output**: D4_algorithm_comparison_OUTCOME 
+  **output**: QC_all_components_<i>OUTCOME</i>
 
-In this step the function ApplyComponentStrategy is used. Component datasets and figures are created for each outcome
+In this step outcomes are split in all possible components
 
-
-## [step 07_4] : create events all outcomes (T3)
-
-  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
-
-  **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
-
- **output**: list_outcomes_observed, D3_events_ALL_OUTCOMES
-
-In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
-
-
-## [step 07_5]: create person time (T3)
+## [step 07_4]: create person time (T3)
 
   **input**: D4_study_population, D3_events_ALL_OUTCOMES
 
