@@ -21,17 +21,17 @@ Each dataset contains the records of the input tables that match the correspondi
 
 In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
-## [step 01_3]: create PERSONS .... (T2.1)  
+## [step 01_3]: step_01_3_T2.1_create_dates_from_PERSONS (T2.1)  
  **input**: PERSONS , OBSERVATION_PERIODS 
 
  **output**:   D3_PERSONS, D3_events_DEATH
 
-In this step PERSONS is fixed in case days or months are missing (mandatory variables). Once PERSONS is corrected become D3_PERSONS (saved also in g_intermediate) adn also date of death is checked
+In this step birth date and date of death from PERSONS are fixed in case days or months are missing (they are not mandatory variables). Once PERSONS is corrected it is saved as D3_PERSONS. D3_events_DEATH is also created containing date of death
 
-## [step 01_4]: retrieve records from SURVEY_ID and all deaths from persons (T2.1)  
- **input**: PERSONS , all datasets starting with "SURVEY_ID", 
+## [step 01_4]: retrieve prompt datasets and itemset datasets (T2.1)  
+ **input**: SURVEY_ID, SURVEY_OBSERVATIONS
 
- **output**:   D3_events_COVID_registry, D3_events_DEATH 
+ **output**:   prompt datasets and itemset datasets
 
 
 # 02 COUNT CODES 
