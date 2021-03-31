@@ -15,7 +15,7 @@ Each dataset contains the records of the input tables that match the correspondi
 ## [step 01_2]: create spells (T2.1)
  **input**: OBSERVATION_PERIODS
 
-**parameters** : study_end, this_datasource_has_subpopulations, op_meanings_list_per_set, op_meaning_sets, subpopulations, op_meaning_sets_in_subpopulations
+**parameters**: study_end, this_datasource_has_subpopulations, op_meanings_list_per_set, op_meaning_sets, subpopulations, op_meaning_sets_in_subpopulations
 
  **output**:  D3_output_spells_category , output_spells_category_meaning_set (only if the datasource has subpopulations)
 
@@ -30,6 +30,8 @@ In this step birth date and date of death from PERSONS are fixed in case days or
 
 ## [step 01_4]: retrieve prompt datasets and itemset datasets (T2.1)  
  **input**: SURVEY_ID, SURVEY_OBSERVATIONS
+ 
+ **parameters**: ConcePTION_CDM_EAV_tables_retrieve, ConcePTION_CDM_datevar_retrieve, dateformat, study_variable_names, itemset_AVpair_our_study_this_datasource
 
  **output**:   prompt datasets and itemset datasets
 
@@ -38,7 +40,7 @@ In this step birth date and date of death from PERSONS are fixed in case days or
 
 ## [step 02]: count codes (T2.2)
 
- **input**: concept set datasets
+**input**: concept set datasets
 
 **parameters** : concept_sets_of_our_study, concept_set_domains, study_years
 
