@@ -21,14 +21,14 @@ Each dataset contains the records of the input tables that match the correspondi
 
 In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
-## [step 01_3]: step_01_3_T2.1_create_dates_from_PERSONS (T2.1)  
+## [step 01_3]: create_dates_from_PERSONS (T2.1)  
  **input**: PERSONS , OBSERVATION_PERIODS 
 
  **output**:   D3_PERSONS, D3_events_DEATH
 
 In this step birth date and date of death from PERSONS are fixed in case days or months are missing (they are not mandatory variables). Once PERSONS is corrected it is saved as D3_PERSONS. D3_events_DEATH is also created containing date of death
 
-## [step 01_4]: retrieve prompt datasets and itemset datasets (T2.1)  
+## [step 01_4]: create_prompt_and_itemset_datasets (T2.1)  
  **input**: SURVEY_ID, SURVEY_OBSERVATIONS
  
  **parameters**: ConcePTION_CDM_EAV_tables_retrieve, ConcePTION_CDM_datevar_retrieve, dateformat, study_variable_names, itemset_AVpair_our_study_this_datasource
