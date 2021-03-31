@@ -21,7 +21,7 @@ Each dataset contains the records of the input tables that match the correspondi
 
 In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
-## [step 01_3]: create_dates_from_PERSONS (T2.1)  
+## [step 01_3]: create dates from PERSONS (T2.1)  
  **input**: PERSONS , OBSERVATION_PERIODS 
 
  **output**:   D3_PERSONS, D3_events_DEATH
@@ -35,6 +35,8 @@ In this step birth date and date of death from PERSONS are fixed in case days or
 
  **output**:   prompt datasets and itemset datasets
 
+In this step, the set of input tables are inspected and a group of datasets is created, each corresponding to a prompt or to a itemset. 
+Each dataset contains the records of the input tables that match the corresponding prompt or itemset.
 
 # 02 COUNT CODES 
 
