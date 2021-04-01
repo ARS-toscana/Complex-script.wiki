@@ -40,7 +40,7 @@ Each dataset contains the records of the input tables that match the correspondi
 
 # 02 COUNT CODES 
 
-## [step 02]: count codes (T2.2)
+## [step 02]: count codes (QC)
 
 **input**: concept set datasets
 
@@ -88,7 +88,7 @@ In this step the function CreateFlowchart is used: the selection criteria are ap
 In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components are created for narrow and possible concept sets, for HOSP and PC meanings. Finally, datasource-tailored algorithms are implemented.
 
 
-## [step 06_3] : create events all outcomes (T2)
+## [step 06_2] : create events all outcomes (T2)
 
   **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
 
@@ -98,18 +98,18 @@ In this step the function MergeFilterAndCollapse is used. All outcomes occurred 
 
 In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
 
-## [step 06_4] : create events all outcomes (T3)
+## [step 06_3] : code counts all outcomes (QC)
 
-  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
+  **input**: D4_study_population, D3_events_ALL_OUTCOMES
 
-  **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
+  **parameters** : this_datasource_has_subpopulations, list_outcomes_observed_only_diagnosis
 
- **output**: list_outcomes_observed, D3_events_ALL_OUTCOMES
+ **output**: QC_code_counts_in_study_population_OUTCOME_YYYY (exported to csv)
 
 In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
 
 
-## [step 06_3]: covariates at baseline (T2.2)
+## [step 06_4]: covariates at baseline (T2.2)
 
   **input**: D4_study_population, concept set datasets corresponding to COV_conceptssets, plus the six datasets corresponding to the concept sets of the three outcomes CAD, MYOCARD and HF, which are to be used in the covariate CV: "CV","COVCANCER","COVCOPD","COVCKD","COVDIAB","COVOBES","COVSICKLE"
 
@@ -119,7 +119,7 @@ In this step a list containing all observed outcomes including control outcomes 
 
 In this step the diagnostic components of the risk factors are created as presence of a diagnostic code during lookback, and added to the study population
 
-## [step 06_4]: Drug Proxy at baseline (T2.2)
+## [step 06_5]: Drug Proxy at baseline (T2.2)
 
   **input**: D4_study_population, concept set datasets in DRUGS_conceptssets ("CV", "COVCOPD", "COVCKD", "COVDIAB")
 
@@ -128,7 +128,7 @@ In this step the diagnostic components of the risk factors are created as presen
 
 In this step for each subject in the study population a the drug proxy component of each risk factor is created: there must be at least 2 records during 365 days of lookback.
 
-## [step 06_5]: baseline characteristics (T2.3) 
+## [step 06_6]: baseline characteristics (T2.3) 
 
   **input**: D4_study_population, D3_study_population_covariates, subpopulations_non_empty
 
@@ -138,7 +138,7 @@ In this step for each subject in the study population a the drug proxy component
 
 In this step few simple covariates (age etc) are added to the study population.
 
-## [step 06_6]: ALL covariates at baseline (T2.3)
+## [step 06_7]: ALL covariates at baseline (T2.3)
 
   **input**: subpopulations_non_empty, D4_study_population, D4_study_population_cov, D3_study_population_DP
 
