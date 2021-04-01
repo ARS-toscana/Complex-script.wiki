@@ -98,7 +98,7 @@ In this step the function MergeFilterAndCollapse is used. All outcomes occurred 
 
 In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
 
-## [step 06_3] : code counts all outcomes (QC)
+## [step 06_3] : code counts of first occurrence of outcomes in the study population (QC)
 
   **input**: D4_study_population, D3_events_ALL_OUTCOMES
 
@@ -106,7 +106,7 @@ In this step a list containing all observed outcomes including control outcomes 
 
  **output**: QC_code_counts_in_study_population_OUTCOME_YYYY (exported to csv)
 
-In this step a list containing all observed outcomes including control outcomes and excluding COVID, and a dataset is created, containing the first occurrence recorded during lookback or during study period of each outcome.
+This step counts the codes occurring during each year of the study period of each outcome. Only the first occurrence of each person is included
 
 
 ## [step 06_4]: covariates at baseline (T2.2)
