@@ -1,11 +1,23 @@
-01_parameters_program
+## 01_parameters_program
 
-02_parameters_CDM
+...
 
-03_concept_sets
+## 02_parameters_CDM
 
-04_itemsets
+...
 
-05_subpopulations_restricting_meanings
+## 03_concept_sets
 
-06_algorithms
+...
+
+## 04_itemsets
+
+...
+
+## 05_subpopulations_restricting_meanings
+
+...
+
+## 06_algorithms
+
+...
