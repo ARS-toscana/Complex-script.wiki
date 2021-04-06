@@ -46,7 +46,7 @@ Each dataset contains the records of the input tables that match the correspondi
 
 **parameters** : concept_sets_of_our_study, concept_set_domains, study_years
 
- **output**: for each concept set XXX, for each year YYYY in the study period, a dataset named D4_XXXcode_countsYYYY 
+ **output**: for each concept set XXX, for each year YYYY in the study period, a dataset named QC_code_counts_in_CDMinstanceXXXYYYY 
 
 The output contains the distribution of codes in the concept set dataset, stratified per <i>meaning</i> of the record.
 
@@ -104,7 +104,7 @@ In this step a list containing all observed outcomes including control outcomes 
 
   **parameters** : this_datasource_has_subpopulations, list_outcomes_observed_only_diagnosis
 
- **output**: QC_code_counts_in_study_population_OUTCOME_YYYY (exported to csv)
+ **output**: QC_code_counts_in_study_population_<i>OUTCOME</i>_YYYY (exported to csv)
 
 This step counts the codes occurring during each year of the study period of each outcome. Only the first occurrence of each person is included
 
