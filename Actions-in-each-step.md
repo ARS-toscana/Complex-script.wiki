@@ -1,3 +1,5 @@
+All the steps are described in terms of input datasets, input parameters, and output datasets. The steps are labelled as T2.1, T2.2, T2.3, or T3, according to the definitions of Deliverable 7.5 of ConcePTION. uality check steps (QC) are also executed.
+
 
 # 01 RETRIEVE RECORDS FROM CDM
 
@@ -5,11 +7,11 @@
 ## [step 01_1]: create conceptset datasets (T2.1)
  **input**: tables EVENTS, MEDICINES, SURVEY_OBSERVATIONS, MEDICAL_OBSERVATIONS
 
-**parameters** : OUTCOMES_conceptssets, COV_conceptssets, DRUGS_conceptssets, ConcePTION_CDM_tables, ConcePTION_CDM_codvar,,ConcePTION_CDM_datevar, ConcePTION_CDM_EAV_tables, ConcePTION_CDM_EAV_attributes_this_datasource, ConcePTION_CDM_coding_system_cols, person_id, date, concept_set_domains, concept_set_codes_our_study, concept_set_codes_our_study_excl. 
+**parameters** : OUTCOMES_conceptssets, COV_conceptssets, DRUGS_conceptssets, ConcePTION_CDM_tables, ConcePTION_CDM_codvar, ConcePTION_CDM_datevar, ConcePTION_CDM_EAV_tables, ConcePTION_CDM_EAV_attributes_this_datasource, ConcePTION_CDM_coding_system_cols, person_id, date, concept_set_domains, concept_set_codes_our_study, concept_set_codes_our_study_excl. 
 
  **output**: concept set datasets, one per concept set, named after the concept set itself   (data model: it is a sequence of records from multiple tables of the Common Data Model) 
 
-In this step the function CreateConceptSetDatasets is used. The set of input tables are inspected and a group of datasets is created, each corresponding to a concept set. 
+In this step the function [CreateConceptSetDatasets](https://github.com/ARS-toscana/CreateConceptSetDatasets) is used. The set of input tables are inspected and a group of datasets is created, each corresponding to a concept set. 
 Each dataset contains the records of the input tables that match the corresponding concept set codes.
 
 ## [step 01_2]: create spells (T2.1)
@@ -19,7 +21,7 @@ Each dataset contains the records of the input tables that match the correspondi
 
  **output**:  D3_output_spells_category , output_spells_category_meaning_set (only if the datasource has subpopulations)
 
-In this step the function CreateSpells is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
+In this step the function [CreateSpells](https://github.com/ARS-toscana/CreateSpells) is used. It takes as input a dataset with multiple time windows per unit of observation (OBSERVATION_PERIODS). The output is a datasetof <i>spells</i>, i.e., disjoint periods of time.
 
 ## [step 01_3]: create dates from PERSONS (T2.1)  
  **input**: PERSONS , OBSERVATION_PERIODS 
