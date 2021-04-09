@@ -1,4 +1,4 @@
-All the steps are described in terms of input datasets, input parameters, and output datasets. The steps are labelled as T2.1, T2.2, T2.3, or T3, according to the definitions of Deliverable 7.5 of ConcePTION. uality check steps (QC) are also executed.
+All the steps are described in terms of input datasets, input parameters, and output datasets. The steps are labelled as T2.1, T2.2, T2.3, or T3, according to the definitions of Deliverable 7.5 of ConcePTION. Quality check steps (QC) are also executed.
 
 
 # 01 RETRIEVE RECORDS FROM CDM
@@ -172,6 +172,7 @@ In this step 4 descriptive tables are produced, describing distribution of age, 
 
  **output**: D4_descriptive_dataset_covariate_ALL
 
+In this step descriptive statistics of the covariates are computed
 
 ## [step 07_3]: apply component strategy (QC)
 
@@ -189,10 +190,9 @@ In this step outcomes are split in all possible components
 
   **parameters** : this_datasource_has_subpopulations, subpopulations_non_empty, list_outcomes_observed
 
-
  **output**: D4_persontime_ALL_OUTCOMES_year 
 
-In this step the function CountPersonTime is used. The output contains persontime and counts of all outcomes, measured both as narrow and as broad.
+In this step the function [CountPersonTime](https://github.com/IMI-ConcePTION/CountPersonTime/wiki) is used. The output contains persontime and counts of all outcomes, measured both as narrow and as broad.
 
 
 # 08 CREATE EXCLUSION CRITERIA FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
@@ -205,6 +205,8 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_selection_criteria_coprimary_c_d
 
+In this step the exclusion criteria to select the study population for objectives coprimary c and d are computed
+
 # 09 APPLY EXCLUSION CRITERIA FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
 
 ## [step 09]: apply exclusion criteria coprimary c and d (T3)
@@ -214,6 +216,8 @@ In this step the function CountPersonTime is used. The output contains persontim
   **parameters** : this_datasource_has_subpopulations
 
  **output**: flowchart_objective_c ,  D4_study_population_coprimary_c, flowchart_objective_d,  D4_study_population_coprimary_d
+
+In this step the study populations for objectives coprimary c and d are created
 
 # 10 CREATE STUDY VARIABLES FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
 
@@ -225,6 +229,8 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_at_baseline_coprimary_c_d
 
+In this step age at baseline is computed in the study populations for objectives coprimary c and d 
+
 ## [step 10_2]: Diagnosis at baseline coprimary c and d (T2.2)
 
   **input**: subpopulations_non_empty, D4_study_population_coprimary_c, concept set datasets of covariates (plus the six concept sets of the three outcomes CAD, MYOCARD and HF which form the covariate CV): "CV","COVCANCER","COVCOPD","COVHIV","COVCKD","COVDIAB","COVOBES","COVSICKLE"
@@ -232,6 +238,8 @@ In this step the function CountPersonTime is used. The output contains persontim
   **parameters** : this_datasource_has_subpopulations
 
  **output**: D3_study_population_covariates_DX_coprimary_c_d
+
+In this step, diagnoses of risk factors during lookback are retrieved for the study populations for objectives coprimary c and d 
 
 ## [step 10_3]: Drug proxy at baseline coprimary c and d (T2.2)
 
@@ -242,6 +250,8 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**: D3_study_population_covariates_DP_coprimary_c_d
 
+In this step use of drugs during lookback, proxy of risk factors, is retrieved for the study populations for objectives coprimary c and d 
+
 ## [step 10_4]: ALL at baseline (T2.3)
 
   **input**: D3_study_population_covariates_at_baseline_coprimary_c_d, D3_study_population_covariates_DX_coprimary_c_d, D3_study_population_covariates_DP_coprimary_c_d, subpopulations_non_empty
@@ -250,17 +260,25 @@ In this step the function CountPersonTime is used. The output contains persontim
 
   **output**: D3_study_population_covariates_ALL_coprimary_c_d
 
+In this step, presence of risk factors at baseline is summarised from the previous two steps
+
 ## [step 10_5]: components for COVID severity (T2.2) 
 
   **input**:   D4_study_population_coprimary_c.RData, D3_events_COVID_narrow, D3_events_DEATH.RData, covid_registry, COVID_symptoms
   **parameters**: this_datasource_has_subpopulations, subpopulations_non_empty
   **output**:  D3_components_covid_severity
 
+In this step, components to identify occurrence of covid and of its level of severity are computed based on the concept sets COVID_narrow, "COVIDSYMPTOM","ARD_narrow","ARD_possible", and 'MechanicalVent', and possibly on the records of covid registry, if available in the data source
+
 ## [step 10_6]: algorithms for COVID severity (T2.3) 
 
   **input**:   # input: D3_components_covid_severity.RData, D4_study_population_coprimary_c.RData
+
   **parameters**: this_datasource_has_subpopulations, subpopulations_non_empty
+
   **output**:  D3_algorithm_covid
+
+In this step, the components created in the previous step are combined to obtain levels of covid severity
 
 # 11 CREATE D4s FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
 
@@ -272,7 +290,6 @@ In this step the function CountPersonTime is used. The output contains persontim
 
  **output**:  D4_descriptive_dataset_covariate_ALL_coprimary_c, D4_descriptive_dataset_age_coprimary_c, D4_descriptive_dataset_ageband_coprimary_c,
 #D4_descriptive_dataset_covariate_ALL_coprimary_d, D4_descriptive_dataset_age_coprimary_d, D4_descriptive_dataset_ageband_coprimary_d
-
 
 ## [step 11_2]: create person time coprimary c (T3)
 
