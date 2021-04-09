@@ -18,7 +18,7 @@ In this parameter script the conceptsets are specified
 
 ## 04_itemsets
 
-In this parameter script the itemsets are specified
+In this parameter script the itemsets are specified, and normally they are tailored to the data source.
 
 ## 05_subpopulations_restricting_meanings
 
