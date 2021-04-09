@@ -21,7 +21,9 @@ This page described the data models of such datasets. Datasets are divided into 
 <li>detailed comparison between some algorithms for outcomes: <a href="#t1_7">D4_algorithm_comparison_<i>OUTCOME</i>.csv</a></li>
 <li>comparison among all meanings and concept sets of all outcomes: <a href="#t1_8">D3_beyond_HOSP_PC_components_<i>OUTCOME</i>.csv</a></li>
 <li>person time and occurrence of outcomes: <a href="#t1_9">D4_persontime_ALL_OUTCOMES_year.csv</a></li>
-<li><a href="#tc1_1">QC_code_counts_in_CDMinstanceOUTCOME_TYPEYEAR.csv</a></li>
+<li><a href="#tc1_1">QC_code_counts_in_CDMinstance<i>OUTCOME_TYPEYEAR</i>.csv</a></li>
+<li><a href="#tc1_2">QC_all_components_<i>OUTCOMES</i>.csv</a></li>
+
 </ul>
 
 ## <a name="main_list"></a> Main datasets
@@ -345,6 +347,34 @@ For each <i>OUTCOME</i>* this table counts the subjects who are picked by whiche
 | event_record_vocabulary |                             |                        |             |        |       |
 | count_n                 |                             |                        |             |        |       |
 
+<a href="#export_list"> Back to list </a>
+
+<br>
+<br>
+<br><a name="tc1_2"></a><hr />
+<br>
+<br>
+<br>
+
+#### QC_all_components_<i>OUTCOMES</i>.csv
+
+| Variable name                      | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
+|------------------------------------|-----------------------------|------------------------|-------------|--------|-------|
+| narrow_emergency_room_diagnosis    |                             |                        |             |        |       |
+| narrow_exemption                   |                             |                        |             |        |       |
+| narrow_hospitalisation_primary     |                             |                        |             |        |       |
+| narrow_hospitalisation_secondary   |                             |                        |             |        |       |
+| possible_emergency_room_diagnosis  |                             |                        |             |        |       |
+| possible_exemption                 |                             |                        |             |        |       |
+| possible_hospitalisation_primary   |                             |                        |             |        |       |
+| possible_hospitalisation_secondary |                             |                        |             |        |       |
+| broad_emergency_room_diagnosis     |                             |                        |             |        |       |
+| broad_exemption                    |                             |                        |             |        |       |
+| broad_hospitalisation_primary      |                             |                        |             |        |       |
+| broad_hospitalisation_secondary    |                             |                        |             |        |       |
+| todrop                             |                             |                        |             |        |       |
+| N                                  |                             |                        |             |        |       |
+<a href="#export_list"> Back to list </a>
 
 <br>
 <br>
