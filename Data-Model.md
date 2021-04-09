@@ -68,13 +68,13 @@ For each <I>CONCEPSET</I>**, for each type (among narrow and possible), for each
 <tbody>
 
 <tr><td>codvar</td><td>	</td><td>	</td><td>	All the codes in the concept set</td><td>	string</td><td>	</td></tr>
-<tr><td>meaning_of_<I>OBJECT_OF_DATADOMAIN</I></td><td>	<I>OBJECT_OF_DATADOMAIN</I> may be ‘events’ or ‘drug_record’</td><td>	whatever is in the meaning_of_events column, if the data domain of the concept set is  Diagnosis, or in meaning_of_ , if the data domain of the concept set is Medicines</td><td> 	Stratification</td><td>	string</td><td>	</td></tr>
+<tr><td>meaning_of_<I>OBJECT_OF_DATADOMAIN</I></td><td>	<I>OBJECT_OF_DATADOMAIN</I> may be ... </td><td>	whatever is in the meaning_of_events column, if the data domain of the concept set is  Diagnosis, or in meaning_of_ , if the data domain of the concept set is Medicines</td><td> 	Stratification</td><td>	string</td><td>	</td></tr>
 <tr><td>count_n</td><td>	</td><td>	</td><td>	Number of occurrences of the combination code/meaning</td><td>	integer</td><td>	</td></tr>
 
 
 </tbody>
 </table>
-** <I>CONCEPSETS</I> may be COVCOPD, COVCKD, CAD_narrow, CAD_possible, HF_narrow, HF_possible, DP_CVD, DP_COVCKD, DP_COVCOPD, DP_COVDIAB <br>
+** <I>CONCEPSETS</I> may be ... <br>
 <a href="#export_list"> Back to list </a>
 
 <br>
@@ -206,7 +206,7 @@ Occurrences of <I>COVARIATES<I>*** at study entry, in all the population
 
 </tbody>
 </table>
-*** <I>COVARIATE</I> may be CV, COVCOPD, COVCKD, COVDIAB<br>
+*** <I>COVARIATE</I> may be ...<br>
 <a href="#export_list"> Back to list </a>
 
 
@@ -263,7 +263,7 @@ number: number in according with algB</td><td>	Number of algorithm corresponding
 
 </tbody>
 </table>
-*<I>OUTCOME</I> may be equal to: ALI, ANAPHYL<br>
+*<I>OUTCOME</I> may be equal to: ...<br>
 <a href="#export_list"> Back to list </a>
 
 
@@ -294,7 +294,7 @@ For each <i>OUTCOME</i>* this table counts the subjects who are picked by whiche
 
 </tbody>
 </table>
-*<I>OUTCOME</I> may be equal to: ALI, ANAPHYL
+*<I>OUTCOME</I> may be equal to: ...
 
 <a href="#export_list"> Back to list </a>
 <br>
@@ -325,9 +325,25 @@ For each <i>OUTCOME</i>* this table counts the subjects who are picked by whiche
 
 </tbody>
 </table>
-*<I>OUTCOME</I> may be equal to: ALI, ANAPHYL<br>
+*<I>OUTCOME</I> may be equal to: ...<br>
 <a href="#export_list"> Back to list </a>
 
+
+<br>
+<br>
+<br><a name="tc1_1"></a><hr /><--!°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°° COMPLEX DATAMODEL°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°->
+<br>
+<br>
+<br>
+
+#### QC_code_counts_in_CDMinstanceOUTCOME_TYPEYEAR.csv
+
+|      Variable name      | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
+|:-----------------------:|:---------------------------:|:----------------------:|:-----------:|:------:|:-----:|
+| codvar                  |                             |                        |             |        |       |
+| meaning_of_event        |                             |                        |             |        |       |
+| event_record_vocabulary |                             |                        |             |        |       |
+| count_n                 |                             |                        |             |        |       |
 
 
 <br>
@@ -365,8 +381,8 @@ For each <I>OUTCOME</I>* in <I>TYPE</I>** and in HOSP and PC, during one year of
 
 </tbody>
 </table>
-* <I>OUTCOME</I> may be equal to: ALI, ANAPHYL <br>
-** <I>TYPE</I> may be equal to: narrow or broad
+* <I>OUTCOME</I> may be equal to: ... <br>
+** <I>TYPE</I> may be equal to: ...
 
 
 <a href="#main_list"> Back to list </a> 
@@ -592,8 +608,8 @@ For each <I>OUTCOME</I>* in <I>TYPE</I>** and in HOSP and PC, during one year of
 </tbody>
 </table>
 
-*<I>OUTCOME</I> may be equal to: ALI, ANAPHYL <br>
-** <I>TYPE</I> may be equal to: narrow or broad
+*<I>OUTCOME</I> may be equal to: ... <br>
+** <I>TYPE</I> may be equal to: ...
 
 <a href="#functional_list"> Back to list </a> 
 <br>
@@ -630,7 +646,7 @@ All <i>DP</i> variables at study entry of all PERSONS in study
 </tbody>
 </table>
 
-*** <i>DP</i> in DRUGS_conceptsets may be: DP_CVD, DP_COVCKD, DP_COVCOPD, DP_COVDIAB <br>
+*** <i>DP</i> in DRUGS_conceptsets may be: ... <br>
 <a href="#functional_list"> Back to list </a> 
 <br>
 <br>
