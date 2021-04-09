@@ -250,13 +250,17 @@ In this step the function CountPersonTime is used. The output contains persontim
 
   **output**: D3_study_population_covariates_ALL_coprimary_c_d
 
-## [step 10_5]: algorithms COVID severity (T2) 
+## [step 10_5]: components for COVID severity (T2.2) 
 
-  **input**:  D3_events_COVID_narrow, D3_events_COVID_possible, D3_events_COVID_registry
+  **input**:   D4_study_population_coprimary_c.RData, D3_events_COVID_narrow, D3_events_DEATH.RData, covid_registry, COVID_symptoms
+  **parameters**: this_datasource_has_subpopulations, subpopulations_non_empty
+  **output**:  D3_components_covid_severity
 
-  **parameters** : this_datasource_has_subpopulations
+## [step 10_6]: algorithms for COVID severity (T2.3) 
 
-  **output**: D3_algorithm_covid
+  **input**:   # input: D3_components_covid_severity.RData, D4_study_population_coprimary_c.RData
+  **parameters**: this_datasource_has_subpopulations, subpopulations_non_empty
+  **output**:  D3_algorithm_covid
 
 # 11 CREATE D4s FOR COPRIMARY C AND D (ONLY IF STUDY INCLUDES 2020)
 
