@@ -23,7 +23,7 @@ This page described the data models of such datasets. Datasets are divided into 
 <li>detailed comparison between some algorithms for outcomes: <a href="#t1_7">D4_algorithm_comparison_<i>OUTCOME</i>.csv</a></li>
 <li>comparison among all meanings and concept sets of all outcomes: <a href="#t1_8">D3_beyond_HOSP_PC_components_<i>OUTCOME</i>.csv</a></li>
 <li>person time and occurrence of outcomes: <a href="#t1_9">D4_persontime_ALL_OUTCOMES_year.csv</a></li>
-<li><a href="#tc1_1">QC_code_counts_in_CDMinstance<i>OUTCOME_TYPEYEAR</i>.csv</a></li>
+<li><a href="#tc1_1">QC_code_counts_in_CDMinstance<I>CONCEPTSETYEAR</i>.csv</a></li>
 <li><a href="#tc1_2">QC_all_components_<i>OUTCOMES</i>.csv</a></li>
 <li><a href="#tc1_3">QC_code_counts_in_study_population<i>OUTCOMES_TYPE_year</i>.csv</a></li>
 </ul>
@@ -388,7 +388,7 @@ For each <i>OUTCOME</i>* this table counts the subjects who are picked by whiche
 <br>
 <br>
 
-#### QC_code_counts_in_CDMinstanceOUTCOME_TYPEYEAR.csv
+#### QC_code_counts_in_CDMinstanceCONCEPTSETYEAR.csv
 
 |      Variable name      | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
 |:-----------------------:|:---------------------------:|:----------------------:|:-----------:|:------:|:-----:|
