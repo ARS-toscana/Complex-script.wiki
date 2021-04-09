@@ -17,13 +17,15 @@ This page described the data models of such datasets. Datasets are divided into 
     <li><a href="#t1_4">D4_descriptive_dataset_age.csv</a></li>
     <li><a href="#t1_5">D4_descriptive_dataset_ageband.csv</a></li>
     <li><a href="#t1_6">D4_descriptive_dataset_covariate.csv</a></li>
+    <li><a href="#tc1_d1">D4_descriptive_dataset_entry_year.csv</a></li>
+    <li><a href="#tc1_d2">D4_descriptive_dataset_risk_factors.csv</a></li>
 </ul>
 <li>detailed comparison between some algorithms for outcomes: <a href="#t1_7">D4_algorithm_comparison_<i>OUTCOME</i>.csv</a></li>
 <li>comparison among all meanings and concept sets of all outcomes: <a href="#t1_8">D3_beyond_HOSP_PC_components_<i>OUTCOME</i>.csv</a></li>
 <li>person time and occurrence of outcomes: <a href="#t1_9">D4_persontime_ALL_OUTCOMES_year.csv</a></li>
 <li><a href="#tc1_1">QC_code_counts_in_CDMinstance<i>OUTCOME_TYPEYEAR</i>.csv</a></li>
 <li><a href="#tc1_2">QC_all_components_<i>OUTCOMES</i>.csv</a></li>
-
+<li><a href="#tc1_3">QC_code_counts_in_study_population<i>OUTCOMES_TYPE_year</i>.csv</a></li>
 </ul>
 
 ## <a name="main_list"></a> Main datasets
@@ -211,7 +213,55 @@ Occurrences of <I>COVARIATES<I>*** at study entry, in all the population
 *** <I>COVARIATE</I> may be ...<br>
 <a href="#export_list"> Back to list </a>
 
+<br>
+<br>
+<br>
+<a name="tc1_d1"></a><hr />
+<br>
+<br>
+<br>
 
+ #### D4_descriptive_dataset_entry_year.csv
+
+| Variable name       | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
+|---------------------|-----------------------------|------------------------|-------------|--------|-------|
+| year_at_study_entry |                             |                        |             |        |       |
+| frequency           |                             |                        |             |        |       |
+
+<a href="#export_list"> Back to list </a>
+
+<br>
+<br>
+<br>
+<a name="tc1_d2"></a><hr />
+<br>
+<br>
+<br>
+
+ #### D4_descriptive_dataset_risk_factors.csv
+
+| Variable name                                        | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
+|------------------------------------------------------|-----------------------------|------------------------|-------------|--------|-------|
+| covariates_during_study_period                       |                             |                        |             |        |       |
+| IMMUNOSUPPR_in_study                                 |                             |                        |             |        |       |
+| IMMUNOSUPPR_at_study_entry_secondary_e               |                             |                        |             |        |       |
+| COVSICKLE_in_study                                   |                             |                        |             |        |       |
+| COVSICKLE_either_DX_or_DP_at_study_entry_secondary_e |                             |                        |             |        |       |
+| COVOBES_in_study                                     |                             |                        |             |        |       |
+| COVOBES_either_DX_or_DP_at_study_entry_secondary_e   |                             |                        |             |        |       |
+| COVDIAB_in_study                                     |                             |                        |             |        |       |
+| COVDIAB_either_DX_or_DP_at_study_entry_secondary_e   |                             |                        |             |        |       |
+| COVCKD_either_DX_or_DP_at_study_entry_secondary_e    |                             |                        |             |        |       |
+| COVHIV_in_study                                      |                             |                        |             |        |       |
+| COVHIV_either_DX_or_DP_at_study_entry_secondary_e    |                             |                        |             |        |       |
+| COVCOPD_in_study                                     |                             |                        |             |        |       |
+| COVCOPD_either_DX_or_DP_at_study_entry_secondary_e   |                             |                        |             |        |       |
+| COVCANCER_in_study                                   |                             |                        |             |        |       |
+| COVCANCER_either_DX_or_DP_at_study_entry_secondary_e |                             |                        |             |        |       |
+| CV_in_study                                          |                             |                        |             |        |       |
+| CV_either_DX_or_DP_at_study_entry_secondary_e        |                             |                        |             |        |       |
+
+<a href="#export_list"> Back to list </a>
 <br>
 <br>
 <br>
@@ -374,7 +424,27 @@ For each <i>OUTCOME</i>* this table counts the subjects who are picked by whiche
 | broad_hospitalisation_secondary    |                             |                        |             |        |       |
 | todrop                             |                             |                        |             |        |       |
 | N                                  |                             |                        |             |        |       |
+
 <a href="#export_list"> Back to list </a>
+
+<br>
+<br>
+<br><a name="tc1_3"></a><hr />
+<br>
+<br>
+<br>
+
+#### QC_code_counts_in_study_population<i>OUTCOMES_TYPE_year</i>.csv
+
+| Variable name                     | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
+|-----------------------------------|-----------------------------|------------------------|-------------|--------|-------|
+| meaning_of_first_event            |                             |                        |             |        |       |
+| coding_system_of_code_first_event |                             |                        |             |        |       |
+| code_first_event                  |                             |                        |             |        |       |
+| count_n                           |                             |                        |             |        |       |
+
+<a href="#export_list"> Back to list </a>
+
 
 <br>
 <br>
