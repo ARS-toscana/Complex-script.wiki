@@ -245,23 +245,9 @@ Occurrences of <I>COVARIATES<I>*** at study entry, in all the population
 | Variable name                                        | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
 |------------------------------------------------------|-----------------------------|------------------------|-------------|--------|-------|
 | covariates_during_study_period                       |                             |                        |             |        |       |
-| IMMUNOSUPPR_in_study                                 |                             |                        |             |        |       |
-| IMMUNOSUPPR_at_study_entry_secondary_e               |                             |                        |             |        |       |
-| COVSICKLE_in_study                                   |                             |                        |             |        |       |
-| COVSICKLE_either_DX_or_DP_at_study_entry_secondary_e |                             |                        |             |        |       |
-| COVOBES_in_study                                     |                             |                        |             |        |       |
-| COVOBES_either_DX_or_DP_at_study_entry_secondary_e   |                             |                        |             |        |       |
-| COVDIAB_in_study                                     |                             |                        |             |        |       |
-| COVDIAB_either_DX_or_DP_at_study_entry_secondary_e   |                             |                        |             |        |       |
-| COVCKD_either_DX_or_DP_at_study_entry_secondary_e    |                             |                        |             |        |       |
-| COVHIV_in_study                                      |                             |                        |             |        |       |
-| COVHIV_either_DX_or_DP_at_study_entry_secondary_e    |                             |                        |             |        |       |
-| COVCOPD_in_study                                     |                             |                        |             |        |       |
-| COVCOPD_either_DX_or_DP_at_study_entry_secondary_e   |                             |                        |             |        |       |
-| COVCANCER_in_study                                   |                             |                        |             |        |       |
-| COVCANCER_either_DX_or_DP_at_study_entry_secondary_e |                             |                        |             |        |       |
-| CV_in_study                                          |                             |                        |             |        |       |
-| CV_either_DX_or_DP_at_study_entry_secondary_e        |                             |                        |             |        |       |
+| <i>EVENT</i>_in_study                                 |                             |                        |             |        |       |
+| <i>EVENT</i>_at_study_entry_secondary_e               |                             |                        |             |        |       |
+| <i>EVENT</i>_either_DX_or_DP_at_study_entry_secondary_e |                             |                        |             |        |       |
 
 <a href="#export_list"> Back to list </a>
 <br>
@@ -394,10 +380,10 @@ For each <i>OUTCOME</i>* this table counts the subjects who are picked by whiche
 
 |      Variable name      | Dictionary of variable name | Dictionary of variable | Description | Format | Notes |
 |:-----------------------:|:---------------------------:|:----------------------:|:-----------:|:------:|:-----:|
-| codvar                  |                             |                        |             |        |       |
-| meaning_of_event        |                             |                        |             |        |       |
+| codvar                  |                             |                        |  All the codes in the concept set |    string    |       |
+| meaning_of_event        | event may be ...            |                        |   Stratification           |    string    |       |
 | event_record_vocabulary |                             |                        |             |        |       |
-| count_n                 |                             |                        |             |        |       |
+| count_n                 |                             |                        |       Number of occurrences of the combination code/meaning      |    integer |       |
 
 <a href="#export_list"> Back to list </a>
 
