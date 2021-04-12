@@ -9,7 +9,12 @@ This page described the data models of such datasets. Datasets are divided into 
 <br>
 
 <ul>
-<li>count codes for all concept sets: <a href="#t1_1">D4_<I>CONCEPTSET</i>code_counts<i>YEAR</i>.csv</a></li>
+<li>count codes for all concept sets: 
+<ul>  
+  <li><a href="#t1_1">D4_<I>CONCEPTSET</i>code_counts<i>YEAR</i>.csv</a></li>
+  <li><a href="#tc1_1">QC_code_counts_in_CDMinstance<I>CONCEPTSETYEAR</i>.csv</a></li>
+  <li><a href="#tc1_3">QC_code_counts_in_study_population<i>OUTCOMES_TYPE_year</i>.csv</a></li>
+</ul> 
 <li>flowchart: <a href="#t1_2">FlowChart.csv</a></li>
 <li>study population: D4_study_population (not shared)</li>
 <li>descriptive of the population
@@ -25,9 +30,7 @@ This page described the data models of such datasets. Datasets are divided into 
 <li>person time and occurrence of outcomes: <ul> 
          <li><a href="#t1_9">D4_persontime_ALL_OUTCOMES_year.csv</a></li> 
 <li><a href="#">D4_persontime_ALL_OUTCOMES_month.csv</a></li></ul>
-<li><a href="#tc1_1">QC_code_counts_in_CDMinstance<I>CONCEPTSETYEAR</i>.csv</a></li>
 <li><a href="#tc1_2">QC_all_components_<i>OUTCOMES</i>.csv</a></li>
-<li><a href="#tc1_3">QC_code_counts_in_study_population<i>OUTCOMES_TYPE_year</i>.csv</a></li>
 </ul>
 
 ## <a name="main_list"></a> Main datasets
