@@ -16,6 +16,16 @@ In this parameter script the structure of the CDM is summarised, to allow the sc
 
 In this parameter script the conceptsets are specified
 
+Main parameters: 
+
+``` r
+
+OUTCOME_events=   GBS, ADEM, NARCOLEPSY, ACUASEARTHRITIS, DM, MICROANGIO, 
+HF, STRCARD, CAD, ARR, MYOCARD, SOCV, ALI, AKI, GENCONV, MENINGOENC, ARD, ERYTH, CHILBLAIN, ANOSMIA, ANAPHYL, MISCC, SUDDENDEAT, TRANSMYELITIS, DIC, Hemostroke, Ischstroke, Sinusthrom, VTE, TP, TMA, COVID
+
+```
+
+
 ## 04_itemsets
 
 In this parameter script the itemsets are specified, and normally they are tailored to the data source.
