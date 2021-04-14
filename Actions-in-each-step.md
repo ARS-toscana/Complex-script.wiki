@@ -87,7 +87,7 @@ In this step the function CreateFlowchart is used: the selection criteria are ap
 
   **output**: for each outcome <i>OUTCOME</i>,  D3_events_<i>OUTCOME</i>_ <i>TYPE</i> and D3_components_<i>OUTCOME</i> 
 
-In this step the function MergeFilterAndCollapse is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components are created for narrow and possible concept sets, for HOSP and PC meanings. Finally, datasource-tailored algorithms are implemented.
+In this step the function [MergeFilterAndCollapse](https://github.com/ARS-toscana/MergeFilterAndCollapse/wiki) is used. All outcomes occurred to the persons in the study population during the study period or during lookback are listed. Moreover, components are created for narrow and possible concept sets, for HOSP and PC meanings. Finally, datasource-tailored algorithms are implemented.
 
 
 ## [step 06_2] : create events all outcomes (T2)
