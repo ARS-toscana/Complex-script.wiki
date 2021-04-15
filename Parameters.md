@@ -20,9 +20,7 @@ Main parameters:
 
 ``` r
 
-OUTCOME_events=   GBS, ADEM, NARCOLEPSY, ACUASEARTHRITIS, DM, MICROANGIO, 
-HF, STRCARD, CAD, ARR, MYOCARD, SOCV, ALI, AKI, GENCONV, MENINGOENC, ARD, ERYTH, CHILBLAIN, ANOSMIA, ANAPHYL, MISCC, SUDDENDEAT, TRANSMYELITIS, DIC, Hemostroke, Ischstroke, Sinusthrom, VTE, TP, TMA, COVID
-
+OUTCOME_events <- c("GBS","ADEM","NARCOLEPSY","ACUASEARTHRITIS","DM","MICROANGIO","HF","STRCARD","CAD","ARR","MYOCARD","SOCV","ALI","AKI","GENCONV","MENINGOENC","ARD","ERYTH","CHILBLAIN","ANOSMIA","ANAPHYL","MISCC","SUDDENDEAT","TRANSMYELITIS","DIC","Hemostroke","Ischstroke","Sinusthrom","VTE","TP","TMA","COVID")
 ```
 
 
@@ -36,4 +34,12 @@ In this parameter script the data sources with subpopulations are listed and cha
 
 ## 06_algorithms
 
-In this parameter script some details of special algorithms are included, in particular those which are datasource-specific
+In this parameter script some details of special algorithms are included, in particular secondary components, and algorithms which are datasource-specific
+
+Main parameters: 
+
+``` r
+
+SECCOMPONENTS <- c("ArterialNoTP", "ArterialTP", "VTENoTP", "VTETP", "ArterialVTENoTP", "ArterialVTETP", "CVSTNoTP", "CVSTTP")
+
+```
