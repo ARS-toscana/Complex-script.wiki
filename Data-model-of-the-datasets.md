@@ -46,12 +46,12 @@ This page described the data models of such datasets. Datasets are divided into 
   <li><a href="#persontime_4">D4_persontime_ALL_OUTCOMES_month.csv</a></li>
 </ul> 
 
-<li>medical condition (**to be check**):
+<li>medical condition  **to be checked** :
 <ul>  
   <li><a href="#medical">D4_prevalence_high_risk_medical_conditions.csv</a></li>
 </ul> 
 
-<li>components:
+<li>components  **to be checked** :
 <ul>  
   <li><a href="components">QC_all_components_OUTCOME.csv</a></li>
 </ul> 
