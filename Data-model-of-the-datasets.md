@@ -14,7 +14,6 @@ This page described the data models of such datasets. Datasets are divided into 
   <li><a href="#count_2">QC_code_counts_in_study_population<i>OUTCOMES_TYPE_year</i>.csv</a></li>
 </ul> 
 
-
 <li>descriptive datasets age: 
 <ul>  
   <li><a href="#descriptive_age_1">D4_descriptive_dataset_age.csv</a></li>
@@ -45,4 +44,14 @@ This page described the data models of such datasets. Datasets are divided into 
   <li><a href="#persontime_2">D4_persontime_coprimary_c_month.csv</a></li>
   <li><a href="#persontime_3">D4_persontime_coprimary_d_month.csv</a></li>
   <li><a href="#persontime_4">D4_persontime_ALL_OUTCOMES_month.csv</a></li>
+</ul> 
+
+<li>medical condition (**to be check**):
+<ul>  
+  <li><a href="#medical">D4_prevalence_high_risk_medical_conditions.csv</a></li>
+</ul> 
+
+<li>components:
+<ul>  
+  <li><a href="components">QC_all_components_OUTCOME.csv</a></li>
 </ul> 
