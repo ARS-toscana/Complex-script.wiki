@@ -7,4 +7,4 @@ A ConcePTION script is composed by
 
 Each step is a short R program, that has some input datasets and parameters, and some output datasets. The input datasets of a step are either tables of the CDM, or output datasets from previous steps.
 
-[diagram](https://ars-toscana.github.io/Complex-script/)
+[diagram of the script](https://ars-toscana.github.io/Complex-script/)
