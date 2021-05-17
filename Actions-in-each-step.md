@@ -99,7 +99,7 @@ In this step the function [MergeFilterAndCollapse](https://github.com/ARS-toscan
 
 ## [step 06_3] : create events all outcomes (T2)
 
-  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events
+  **input**: D4_study_population, subpopulations_non_empty, D3_events_OUTCOME_narrow, D3_events_OUTCOME_possible, for all outcomes <i>OUTCOME</i>; conceptsets for CONTROL_events, D3_events_DEATH
 
   **parameters** : OUTCOMEnoCOVID, CONTROL_events, this_datasource_has_subpopulations
 
